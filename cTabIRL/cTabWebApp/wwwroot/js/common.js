@@ -18,8 +18,13 @@ function toHeadingUnit(degrees) {
 }
 
 function setupFullViewHeight(selector) {
-    $(selector).css('height', (window.innerHeight - 30) + 'px');
-    $(window).on('resize', function () { $(selector).css('height', (window.innerHeight - 30) + 'px'); window.scrollTo(0, 0); });
+    // The page header is 30px; the TLB suite bar (tlb-suite-bar.js) sits above it.
+    function apply() {
+        var bar = document.querySelector('.tlb-sb');
+        $(selector).css('height', (window.innerHeight - 30 - (bar ? bar.offsetHeight : 0)) + 'px');
+    }
+    apply();
+    $(window).on('resize', function () { apply(); window.scrollTo(0, 0); });
 }
 
 function setupCopyButtons() {

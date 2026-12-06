@@ -12,8 +12,14 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.css" integrity="sha512-xwE/Az9zrjBIphAcBb3F6JVqxf46+CDLwfLMHloNu6KEQCAWi6HcDUbeOfBIptF7tcCzusKFjFw2yuvEpDL9wQ==" crossorigin="anonymous" />
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" />
     <link rel="stylesheet" href="~/css/map.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/tlb/tlb-suite-bar.css" asp-append-version="true" />
+    <style>
+        /* TLB suite: leave room for the shared top bar (js/common.js sizes it exactly). */
+        .map { height: calc(100vh - 31px - var(--tlb-bar-h)); }
+    </style>
 </head>
 <body>
+    <script src="~/tlb/tlb-suite-bar.js" asp-append-version="true" data-app="ctab" data-theme-toggle="off"></script>
     <header>
         <div class="row">
             <div class="col-2 text-left" id="statusbar">
