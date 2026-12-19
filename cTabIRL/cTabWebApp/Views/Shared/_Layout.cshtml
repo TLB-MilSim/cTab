@@ -30,28 +30,30 @@
 <body>
     <script src="~/tlb/tlb-suite-bar.js" asp-append-version="true" data-app="ctab"></script>
 
-    <header class="ctab-header">
-        <div class="container ctab-header-inner">
-            <a class="ctab-brand" asp-area="" asp-controller="Home" asp-action="Index">
-                <span class="ctab-brand-icon" aria-hidden="true"><i class="fas fa-tablet-alt"></i></span>
-                <span>cTab <small>IRL</small></span>
-            </a>
-            <nav class="ctab-subnav" aria-label="cTab">
-                <a asp-controller="Home" asp-action="Index"><i class="fas fa-sign-in-alt"></i> @SharedResource.Home</a>
-                <a asp-controller="Session" asp-action="Replay"><i class="fas fa-play-circle"></i> @SharedResource.Replay</a>
-                <a href="https://steamcommunity.com/workshop/filedetails/?id=2262009445" target="_blank" rel="noopener"><i class="fas fa-download"></i> @SharedResource.Download</a>
-            </nav>
-            @* With the shared TLB sign-in, the top bar shows the account and Sign out. *@
-            @if ((User?.Identity?.IsAuthenticated ?? false) && Context.RequestServices.GetService(typeof(cTabWebApp.TlbAuthSettings)) == null)
-            {
-                <div class="ctab-user">
-                    <span class="ctab-user-name"><i class="fab fa-steam"></i> @User.Identity.Name</span>
-                    <a asp-controller="Home" asp-action="SignOut" class="btn btn-sm btn-secondary" title="@User.Identity.Name">
-                        @SharedResource.Disconnect
-                    </a>
-                </div>
-            }
-        </div>
+    @{
+        // Which page is open, for the second bar.
+        var action = ViewContext.RouteData.Values["controller"] + "/" + ViewContext.RouteData.Values["action"];
+    }
+    <header class="tlb-sub">
+        <a class="tlb-sub-brand" asp-area="" asp-controller="Home" asp-action="Index">
+            <span class="tlb-sub-icon" aria-hidden="true"><i class="fas fa-tablet-alt"></i></span>
+            cTab
+        </a>
+        <nav class="tlb-sub-tabs" aria-label="cTab">
+            <a class="tlb-sub-tab" asp-controller="Home" asp-action="Index" aria-current="@(action == "Home/Index" ? "page" : null)">@SharedResource.Home</a>
+            <a class="tlb-sub-tab" asp-controller="Session" asp-action="Replay" aria-current="@(action == "Session/Replay" ? "page" : null)">@SharedResource.Replay</a>
+            <a class="tlb-sub-tab" href="https://steamcommunity.com/workshop/filedetails/?id=2262009445" target="_blank" rel="noopener">@SharedResource.Download</a>
+        </nav>
+        @* With the shared TLB sign-in, the top bar shows the account and Sign out. *@
+        @if ((User?.Identity?.IsAuthenticated ?? false) && Context.RequestServices.GetService(typeof(cTabWebApp.TlbAuthSettings)) == null)
+        {
+            <div class="tlb-sub-right">
+                <span class="ctab-user-name"><i class="fab fa-steam"></i> @User.Identity.Name</span>
+                <a asp-controller="Home" asp-action="SignOut" class="btn btn-sm btn-secondary" title="@User.Identity.Name">
+                    @SharedResource.Disconnect
+                </a>
+            </div>
+        }
     </header>
 
     <div class="title">

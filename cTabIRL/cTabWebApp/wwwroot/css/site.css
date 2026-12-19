@@ -51,61 +51,6 @@ dd { color: var(--muted); }
     text-transform: uppercase;
 }
 
-/* ---- cTab header (below the suite bar) ----------------------------------- */
-.ctab-header {
-    background: var(--surface-header-grad);
-    border-bottom: 1px solid var(--line);
-}
-.ctab-header-inner {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    min-height: 4.2rem;
-}
-.ctab-brand {
-    display: flex;
-    align-items: center;
-    gap: .7rem;
-    color: var(--text);
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-.ctab-brand:hover { color: var(--text); }
-.ctab-brand small { color: var(--amber); font-size: .8em; font-weight: 600; }
-.ctab-brand-icon {
-    display: grid;
-    place-items: center;
-    width: 2.1rem;
-    height: 2.1rem;
-    color: var(--amber);
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-line);
-    border-radius: var(--radius-md);
-    font-size: .95rem;
-}
-.ctab-subnav { display: flex; align-items: center; gap: .25rem; flex: 1; min-width: 0; }
-.ctab-subnav a {
-    display: inline-flex;
-    align-items: center;
-    gap: .45rem;
-    padding: .5rem .75rem;
-    color: var(--muted);
-    border-radius: var(--radius-md);
-    font-family: var(--font-display);
-    font-size: .8rem;
-    font-weight: 600;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    transition: color 120ms ease, background-color 120ms ease;
-}
-.ctab-subnav a:hover { color: var(--text); background: var(--surface-hover); }
-.ctab-subnav a i { color: var(--subtle); font-size: .85em; }
-.ctab-user { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
 .ctab-user-name { color: var(--muted); font-size: .8rem; white-space: nowrap; }
 
 /* ---- Page sections ------------------------------------------------------- */
@@ -264,8 +209,6 @@ body .github-fork-ribbon:after { color: var(--accent-fg); text-shadow: none; }
 }
 @media (max-width: 760px) {
     .container { padding-left: 1rem; padding-right: 1rem; }
-    .ctab-header-inner { flex-wrap: wrap; gap: .25rem 1rem; padding-top: .7rem; padding-bottom: .5rem; }
-    .ctab-subnav { order: 3; flex-basis: 100%; overflow-x: auto; margin: 0 -.75rem; }
     .ctab-user-name { display: none; }
     main { padding-top: 1.75rem; }
     .ctab-card { padding: 1.2rem; }
